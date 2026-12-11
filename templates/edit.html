@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование контакта</title>
+</head>
+<body>
+    <h1>Редактировать контакт</h1>
+
+    <form method="POST" action="/edit/{{ contact.id }}">
+        <label>
+            Имя: <br>
+            <input type="text" name="name" value="{{ contact.name }}" required>
+        </label>
+        <br><br>
+        <label>
+            Телефон: <br>
+            <input type="text" name="phone" value="{{ contact.phone }}" required>
+        </label>
+        <br><br>
+        <button type="submit">Обновить</button>
+        <a href="/">Отмена</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Телефонная книга</title>
+</head>
+<body>
+    <h1>Мои контакты</h1>
+
+    <form method="GET" action="/">
+        <input type="text" name="search" placeholder="Поиск по имени..." value="{{ search }}">
+        <button type="submit">Найти</button>
+        <a href="/add"><button type="button">Добавить контакт</button></a>
+    </form>
+
+    <hr>
+
+    <ul>
+        {% for contact in contacts %}
+            <li>
+                <b>{{ contact.name }}</b> — {{ contact.phone }}
+                [<a href="/edit/{{ contact.id }}">Редактировать</a>]
+                [<a href="/delete/{{ contact.id }}" onclick="return confirm('Вы уверены?')">Удалить</a>]
+            </li>
+        {% else %}
+            <li>Контакты не найдены.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
